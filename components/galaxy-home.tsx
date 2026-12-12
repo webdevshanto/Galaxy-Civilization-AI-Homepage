@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BrainCircuit,
-  Building2,
   Compass,
   FileText,
   FlaskConical,
@@ -35,6 +34,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
+import { getCountdown } from "@/lib/countdown";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { updateCountdown } from "@/store/countdown-slice";
 
@@ -65,20 +65,19 @@ const features = [
   },
   {
     title: "Languages",
-    text: "Clear communication in multiple languages, starting with English and Bengali.",
+    text: "Clear communication in multiple languages, starting with English.",
     icon: Languages,
   },
 ];
 
 const setupSteps = [
-  ["Company registration", "Choose a legal name, register the business and open a company bank account."],
   ["Product foundation", "Define the AI's purpose, safety rules and first set of features."],
   ["Team building", "Recruit engineers, designers and advisors who share the mission."],
   ["Private beta", "Test with a small group of users and collect honest feedback."],
   ["Public launch", "Release the website, the app and the first version of Galaxy Civilization AI."],
 ];
 
-const setupIcons = [Building2, Lightbulb, UsersRound, FlaskConical, Rocket];
+const setupIcons = [Lightbulb, UsersRound, FlaskConical, Rocket];
 
 const models = [
   {
@@ -123,27 +122,8 @@ function CountdownView() {
   const countdown = useAppSelector((state) => state.countdown);
 
   useEffect(() => {
-    const start = new Date();
-    const end = new Date(start);
-    end.setMonth(start.getMonth() + 4);
-    const total = end.getTime() - start.getTime();
-
     const tick = () => {
-      const now = new Date();
-      let left = Math.max(0, end.getTime() - now.getTime());
-      const days = Math.floor(left / 86_400_000);
-      left -= days * 86_400_000;
-      const hours = Math.floor(left / 3_600_000);
-      left -= hours * 3_600_000;
-      const minutes = Math.floor(left / 60_000);
-      left -= minutes * 60_000;
-      const seconds = Math.floor(left / 1_000);
-      const progress = Math.min(
-        100,
-        Math.max(0, ((total - (end.getTime() - now.getTime())) / total) * 100),
-      );
-
-      dispatch(updateCountdown({ days, hours, minutes, seconds, progress }));
+      dispatch(updateCountdown(getCountdown()));
     };
 
     tick();
@@ -157,7 +137,7 @@ function CountdownView() {
         <span className="eyebrow mx-auto mb-5">Galaxy Civilization AI Model</span>
         <h1 className="section-title mb-3">Model release countdown</h1>
         <p className="lead mx-auto mt-0">
-          The Galaxy model download opens in 4 months. Time left until release:
+          This 220-day countdown uses Bangladesh Standard Time (UTC+06:00).
         </p>
         <div
           className="my-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
@@ -192,7 +172,7 @@ function CountdownView() {
           />
         </div>
         <p className="mt-3 text-sm text-white/70">
-          {countdown.progress.toFixed(2)}% of the 4-month countdown complete
+          {countdown.progress.toFixed(2)}% of the 220-day countdown complete
         </p>
         <Link
           href="/"
@@ -348,10 +328,7 @@ function AboutView() {
           className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-cyan-300/[0.08]"
         />
         <div>
-          <span className="eyebrow mb-5 gap-2">
-            <Sparkles aria-hidden="true" className="size-3.5" />
-            About Galaxy AI
-          </span>
+          <span className="eyebrow mb-5">About Galaxy AI</span>
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
             Intelligence built to{" "}
             <span className="bg-gradient-to-r from-cyan-100 via-white to-violet-200 bg-clip-text text-transparent">
@@ -561,7 +538,7 @@ function FounderView() {
       name: "Mostafizur Rohoman Mahfuz",
       role: "Founder, AI Model Company",
     },
-    { initial: "S", name: "Salman", role: "" },
+    { initial: "S", name: "Salman", role: "CEO" },
   ];
 
   return (
