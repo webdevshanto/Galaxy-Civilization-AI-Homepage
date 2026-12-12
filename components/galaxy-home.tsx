@@ -17,7 +17,6 @@ import {
   Orbit,
   Rocket,
   ShieldCheck,
-  Sparkles,
   Target,
   UsersRound,
   X,
@@ -270,10 +269,7 @@ function HomeView() {
     <main>
       <section className="page-shell flex min-h-[calc(100svh-80px)] items-center justify-center py-12 text-center">
         <div className="hero-card glass-panel w-full max-w-4xl px-6 py-12 sm:px-12 sm:py-14">
-          <span className="eyebrow mx-auto mb-6">
-            <Sparkles aria-hidden="true" className="mr-2 size-3.5" />
-            Upcoming
-          </span>
+          <span className="eyebrow mx-auto mb-6">Upcoming</span>
           <h1 className="hero-title" aria-label="Galaxy">
             {"Galaxy".split("").map((letter, index) => (
               <span
